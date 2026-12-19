@@ -1,0 +1,23 @@
+# Test cases of tests/numerics/test_moments.py: one test per entry, "name: {parameters}".
+
+deposit:             # sum n dV = sum w, 32 cells
+  4 per cell:    {ppc: 4, seed: 0}
+
+loader_noise:        # random loading from n(x), v(x), T(x): noise of n, v, T vs theory (256 cells)
+  100 per cell:  {ppc: 100, tol: 0.2}
+
+loader_quiet:        # quiet start, uniform n: exact
+  16 per cell:   {ppc: 16}
+
+maxwellian:          # velocity spread in every cell = sqrt(kT/m), within 1%
+  400 per cell:  {ppc: 400}
+
+shapes:              # quiet start, cold: n, u, kT at the nodes from the adjacent cells, exact (1e-12)
+  Gaussian 1D:              {shape: Gaussian}
+  sine 1D:                  {shape: sine}
+  two Gaussians 1D:         {shape: two Gaussians}
+  large discontinuity 1D:   {shape: large discontinuity}
+
+distributions:       # uniform n, 2000 per cell: deposited u and kT vs the distribution's (1%), KS of each component
+  Maxwellian (one Gaussian):     {kind: drifting Maxwellian}
+  two beams (two Gaussians):     {kind: two beams}

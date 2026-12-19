@@ -1,0 +1,16 @@
+name: uniform thermal plasma, 1D
+description: >
+  The 1D energy run of the PIC tests (Test 5): protons at 1e24 m^-3 with a
+  thermal speed of 1e4 m/s in B0 = 1 T across the box. Stable: the total
+  energy stays within a few %.
+grid:   {nx: 64, dx: 1e-4}
+time:   {dt: 1e-10, steps: 2000, stride: 20}
+fields: {E: [0, 0, 0], B: [0, 0, 1.0]}
+electrons: {kTe: 0}
+plasma:
+  - species: proton
+    ppc: 20
+    n: 1e24
+    v: [0, 0, 0]
+    kT: M * 1e4**2            # thermal speed sqrt(kT/m) = 1e4 m/s
+    seed: 6

@@ -1,0 +1,8 @@
+# Test cases of tests/numerics/test_fields.py: one test per entry, "name: {parameters}".
+
+solver_order:        # one Ampere / Faraday step on sine fields, 32 and 64 cells
+  Ampere:   {op: ampere}
+  Faraday:  {op: faraday}
+
+uniform_gather:      # uniform E (V/m), B (T) must be gathered exactly
+  all components:    {E: [1e3, -2e3, 5e2], B: [0.5, 0.3, 1.0]}

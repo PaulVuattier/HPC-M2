@@ -1,0 +1,29 @@
+# Test cases of tests/*/test_boris.py: one test per entry, "name: {parameters}".
+# species: proton, antiproton, alpha, oxygen ion, electron (python/config.py)
+# E in V/m, B in T. B and E each over 3 orders of magnitude (0.01 to 10 T,
+# 1e2 to 1e5 V/m).
+
+gyration:            # one particle in B only, 20 orbits; wdt = omega_c * dt
+  proton, B = 0.01 T:           {species: proton, B: [0, 0, 0.01], wdt: 0.1}
+  proton, B = 0.1 T:            {species: proton, B: [0, 0, 0.1], wdt: 0.1}
+  proton, B = 1 T:              {species: proton, B: [0, 0, 1.0], wdt: 0.1}
+  proton, B = 10 T:             {species: proton, B: [0, 0, 10.0], wdt: 0.1}
+  oxygen ion, tilted B:         {species: oxygen ion, B: [0.3, -0.5, 1.0], wdt: 0.05}
+  electron, weak B, large step: {species: electron, B: [0, 0, 0.01], wdt: 0.2}
+
+drift:               # 20 particles in crossed E and B: drift E x B / B^2 (1e-5), speed in the drift frame kept
+  proton, E = 1e2, B = 1:           {species: proton, E: [0, 1e2, 0], B: [0, 0, 1.0]}
+  proton, E = 1e3, B = 1:           {species: proton, E: [0, 1e3, 0], B: [0, 0, 1.0]}
+  proton, E = 1e4, B = 1:           {species: proton, E: [0, 1e4, 0], B: [0, 0, 1.0]}
+  proton, E = 1e5, B = 1:           {species: proton, E: [0, 1e5, 0], B: [0, 0, 1.0]}
+  proton, E = 1e3, B = 0.01:        {species: proton, E: [0, 1e3, 0], B: [0, 0, 0.01]}
+  proton, E = 1e3, B = 0.1:         {species: proton, E: [0, 1e3, 0], B: [0, 0, 0.1]}
+  proton, E = 1e3, B = 10:          {species: proton, E: [0, 1e3, 0], B: [0, 0, 10.0]}
+  proton, tilted E and B:           {species: proton, E: [3e3, -2e3, 1e3], B: [0.2, 0.5, 1.0]}
+  electron, weak B:                 {species: electron, E: [0, 1e2, 0], B: [0, 0, 0.01]}
+
+electric_only:       # E only: v = v0 + (q/m) E t
+  proton, |E| ~ 1e2:   {species: proton, E: [1e2, -2e1, 5e1]}
+  proton, |E| ~ 1e3:   {species: proton, E: [1e3, -2e2, 5e2]}
+  proton, |E| ~ 1e4:   {species: proton, E: [1e4, -2e3, 5e3]}
+  proton, |E| ~ 1e5:   {species: proton, E: [1e5, -2e4, 5e4]}

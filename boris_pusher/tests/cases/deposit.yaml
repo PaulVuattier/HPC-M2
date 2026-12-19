@@ -1,0 +1,14 @@
+# Test cases of tests/numerics/test_deposit.py: the particle shape of the deposit
+# (moments.hpp: CIC, TSC). One test per entry.
+
+tsc_weights:         # one particle at (10 + d) dx: TSC weights on its nearest node and the two neighbours,
+                     # (1/2 - d)^2 / 2, 3/4 - d^2, (1/2 + d)^2 / 2 to rounding
+  d = -0.5:   {d: -0.5}
+  d = -0.2:   {d: -0.2}
+  d = 0:      {d: 0.0}
+  d = 0.3:    {d: 0.3}
+  d = 0.49:   {d: 0.49}
+
+uniform:             # quiet uniform plasma: deposit uniform and uniform fields gathered exactly (1e-12)
+  cic:   {shape: cic}
+  tsc:   {shape: tsc}

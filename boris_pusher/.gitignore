@@ -1,6 +1,5 @@
-# explanation notes: keep local
-*.txt
-!CMakeLists.txt
+# personal course notes: keep local
+docs/notes/
 
 # generated / local files
 build/
@@ -8,4 +7,3 @@ Testing/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-data/**/*.csv

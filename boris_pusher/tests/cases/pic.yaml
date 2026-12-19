@@ -1,0 +1,21 @@
+# Test cases of tests/*/test_pic.py: one test per entry, "name: {parameters}".
+
+frozen_fields:       # fields held fixed: ion energy kept to rounding
+  B along z:  {B: [0, 0, 1.0]}
+  tilted B:   {B: [0.3, 0.2, 1.0]}
+
+conservation:        # particles conserved, tilted B; te = electron temperature (J)
+  cold electrons: {te: 0.0}
+  warm electrons: {te: 1e-19}
+
+density:             # coupled runs, 500 steps: sum n dV = sum w to rounding (measure.conservation)
+  thermal 1D:        {kind: thermal 1D}
+  drifting sine 1D:  {kind: drifting sine 1D}
+  hot 1D:            {kind: hot 1D}
+
+energy:              # total energy K + W_dB over the run: within tol
+                     # runs/uniform_1d.yaml (2000 steps of 1e-10 s) with this B (T);
+                     # wave: [component, amplitude (T)]
+  B = 1 T across k, n = 1e24:        {n0: 1e24, B: [0, 0, 1.0], tol: 0.1}
+  B along k, n = 1e24:               {n0: 1e24, B: [1.0, 0, 0], tol: 0.01}
+  Alfven wave dBy = 0.1 T:           {n0: 1e24, B: [1.0, 0, 0], wave: [1, 0.1], tol: 0.01}
